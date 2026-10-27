@@ -5,8 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.sql.Time;
-import java.util.Date;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.UUID;
 
 @Entity
@@ -27,17 +27,27 @@ public class Booking {
     private String email;
 
     @Column (name = "date")
-    private Date date;
+    private LocalDate date;
 
     @Column (name = "start_time")
-    private Time startTime;
+    private LocalTime startTime;
 
     @Column (name = "end_time")
-    private Time endTime;
+    private LocalTime endTime;
 
     @Column (name = "no_of_participants")
     private int noOfParticipants;
 
     @Column (name = "status")
     private BookingStatus status;
+
+    public Booking(String name, String email,  LocalDate date, LocalTime startTime, LocalTime endTime, int noOfParticipants) {
+        this.name = name;
+        this.email = email;
+        this.date = date;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.noOfParticipants = noOfParticipants;
+        this.status = BookingStatus.PENDING;
+    }
 }
