@@ -1,16 +1,19 @@
 package com.example.booking_system.controllers;
 
 import com.example.booking_system.dtos.CreateBookingRequest;
+import com.example.booking_system.dtos.CreateBookingResponse;
+import com.example.booking_system.dtos.GetAllBookingsResponse;
+import com.example.booking_system.dtos.GetBookingByIdResponse;
 import com.example.booking_system.dtos.UpdateBookingRequest;
-import com.example.booking_system.models.Booking;
+import com.example.booking_system.dtos.UpdateBookingResponse;
 import com.example.booking_system.services.BookingService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -19,33 +22,37 @@ import java.util.UUID;
 public class BookingController {
     private final BookingService bookingService;
 
+    @Value("${INSTANCE:unknown}")
+    private String instance;
+
     @PostMapping
-    public ResponseEntity<HttpStatus> createBooking(@Valid @RequestBody CreateBookingRequest request) {
-        bookingService.createBooking(request);
-        return ResponseEntity.ok(HttpStatus.CREATED);
+    public ResponseEntity<CreateBookingResponse> createBooking(@Valid @RequestBody CreateBookingRequest request) {
+        CreateBookingResponse response = bookingService.createBooking(request, instance);
+        return ResponseEntity.ok().body(response);
     }
 
     @GetMapping
-    public ResponseEntity<List<Booking>> getAllBookings() {
-        List<Booking> response = bookingService.getAllBookings();
+    public ResponseEntity<GetAllBookingsResponse> getAllBookings() {
+        GetAllBookingsResponse response = bookingService.getAllBookings(instance);
         return ResponseEntity.ok().body(response);
     }
 
     @GetMapping("{bookingId}")
-    public ResponseEntity<Booking> getBookingById(@PathVariable("bookingId") UUID bookingId) {
-        Booking response = bookingService.getBookingById(bookingId);
+    public ResponseEntity<GetBookingByIdResponse> getBookingById(@PathVariable("bookingId") UUID bookingId) {
+        GetBookingByIdResponse response = bookingService.getBookingById(bookingId, instance);
         return ResponseEntity.ok().body(response);
     }
 
     @PatchMapping("{bookingId}")
-    public ResponseEntity<HttpStatus> updateBooking(@PathVariable("bookingId") UUID bookingId, @RequestBody UpdateBookingRequest request) {
-        bookingService.updateBooking(bookingId, request);
-        return ResponseEntity.ok(HttpStatus.ACCEPTED);
+    public ResponseEntity<UpdateBookingResponse> updateBooking(@PathVariable("bookingId") UUID bookingId,
+            @RequestBody UpdateBookingRequest request) {
+        UpdateBookingResponse response = bookingService.updateBooking(bookingId, request, instance);
+        return ResponseEntity.ok().body(response);
     }
 
     @DeleteMapping("{bookingId}")
-    public ResponseEntity<HttpStatus> deleteBooking(@PathVariable("bookingId") UUID bookingId) {
-        bookingService.deleteBooking(bookingId);
-        return ResponseEntity.ok(HttpStatus.ACCEPTED);
+    public ResponseEntity<UpdateBookingResponse> deleteBooking(@PathVariable("bookingId") UUID bookingId) {
+        UpdateBookingResponse response = bookingService.deleteBooking(bookingId, instance);
+        return ResponseEntity.ok().body(response);
     }
 }
