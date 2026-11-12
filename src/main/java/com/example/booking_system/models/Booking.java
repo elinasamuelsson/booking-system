@@ -38,6 +38,7 @@ public class Booking {
     @Column (name = "no_of_participants")
     private int noOfParticipants;
 
+    @Enumerated(EnumType.STRING)
     @Column (name = "status")
     private BookingStatus status;
 
